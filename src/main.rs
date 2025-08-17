@@ -187,9 +187,9 @@ impl Scanner {
 
 fn tally_up_groups(users_mutex: Arc<Mutex<HashMap<u64, User>>>) -> HashMap<u64, u64> {
     let users = &mut *users_mutex.blocking_lock();
-    users.into_iter().fold(HashMap::new(),|mut acc, (_id, user)| {
+    users.iter_mut().fold(HashMap::new(),|mut acc, (_id, user)| {
         user.groups.iter().for_each(|group| {
-            acc.insert(group.clone(), *acc.get(group).unwrap_or(&0)+1);
+            acc.insert(*group, *acc.get(group).unwrap_or(&0)+1);
         });
         acc
     })
